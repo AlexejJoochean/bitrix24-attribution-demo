@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Расходы и оплаты · JOOCHEAN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;font:19px/1.45 Arial,sans-serif;color:#142943}main{max-width:1160px;margin:auto;background:white;border-top:8px solid #08786d;padding:35px 48px}header,nav,footer,.metric{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:#08786d;font-weight:bold;letter-spacing:1px}small,footer,th,span{color:#50627a;font-size:17px;font-weight:normal;letter-spacing:0}h1{font-size:38px;line-height:1.16;letter-spacing:-1px;margin:32px 0 10px}p{margin:6px 0 22px}nav{justify-content:flex-start;gap:7px;margin:24px 0}button{font:inherit;color:#2d4965;background:#edf2f7;border:0;border-radius:8px;cursor:pointer;padding:11px 20px}button[aria-pressed=true]{background:#132f4d;color:#fff}.metric{background:#e5f6f1;color:#07695e;font-weight:bold;font-size:25px;border-radius:10px;padding:20px 24px}.error{background:#fff0e8;color:#ad421b}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;margin:20px 0;font-size:22px;font-variant-numeric:tabular-nums}td,th{padding:14px 12px;text-align:right;border-bottom:1px solid #dae2eb}td:first-child,th:first-child{text-align:left}tbody tr:last-child{font-weight:bold;background:#f3f6f9}footer{margin-top:24px;border-top:1px solid #dae2eb;padding-top:18px}aside{font-size:20px;max-width:96%}a{color:inherit}@media(max-width:700px){main{padding:18px}h1{font-size:30px}button,td,th{font-size:16px;padding:9px}.metric{font-size:20px}}
+</style>
+<main><header>JOOCHEAN <small>Учебная модель · Все суммы в BYN</small></header>
+<nav><button id="bad">Ошибка в расчёте</button><button id="good">Сверка на 11 декабря</button><button id="late">Сверка на 20 декабря</button></nav>
+<section aria-live="polite">
+<h1></h1><p></p><div class="metric"></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div><aside></aside>
+</section>
+<footer>Лиды за 4 декабря 2026 года<span>Сквозная аналитика · <a href="https://joochean.com/">joochean.com</a></span></footer></main>
+<script>
+const find=s=>document.querySelector(s);
+const leadIds=[501,502,503], cost=120, other=30, unknown=80;
+function show(id){
+ const bad=id==='bad', late=id==='late', net=200+100-50+(late?90:0);
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.id===id));
+ find('h1').textContent=bad?'Как расход в 120 BYN превратился в 360':'Расходы, заявки и деньги по каждой кампании';
+ find('p').textContent=bad?'Кабинет A · Кампания 48152 · Дневной расход присоединили к каждому лиду.':'В одной строке собраны данные за день по одному кабинету и одной кампании.';
+ const metric=find('.metric');metric.classList.toggle('error',bad);
+ metric.innerHTML=bad?'<b>В кабинете 120</b><b>В отчёте 360</b><b>Лишние 240 BYN</b>':'<b>Расходы '+(cost+other)+'</b><b>Лиды 4</b><b>Поступления за вычетом возвратов '+(net+unknown)+'</b>';
+ const labels=bad?['Лид','Дата заявки','Кампания','Расход за день']:['Кабинет','Кампания','Расход','Лиды','Сделки','Поступления − возвраты'];
+ const rows=bad?[...leadIds.map(id=>[id,'04.12.2026','48152',cost]),['Ошибочная сумма','','',cost*leadIds.length]]:[['A','48152',cost,3,2,net],['B','48152',other,0,0,0],['Не определён','—','н/д',1,1,unknown],['Итого','','150',4,3,net+unknown]];
+ find('thead').innerHTML='<tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+ find('tbody').innerHTML=rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ find('aside').textContent=bad?'Все три строки относятся к одному расходу. Перед соединением с рекламой сгруппируйте лиды по дате, кабинету и кампании.':late?'20 декабря по сделке 701 поступило ещё 90 BYN. У кабинета A сумма выросла с 250 до 340 BYN. Дата заявки и рекламный расход остались прежними.':'В кабинете A по сделке 700 получено 200 + 100 и возвращено 50 BYN. В кабинете B есть расход без заявок. Ещё 80 BYN пока нельзя отнести к конкретной рекламе.';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.id));show('bad');
+</script></html>
